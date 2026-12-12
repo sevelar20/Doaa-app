@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گنجینه دعاها و حرزهای معتبر</title>
+<!-- تگ‌های PWA -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#d4af37">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#d4af37;--gold-light:#f5e6a3;--gold-dark:#aa8c2c;
+  --bg:#0a0a0f;--card-bg:rgba(20,20,30,.75);--glass-border:rgba(212,175,55,.22);
+  --text-main:#f0e6d2;--text-dim:#a89f8a;
+  --decor-1:rgba(212,175,55,.09);--decor-2:rgba(212,175,55,.05);
+  --shadow-card:rgba(0,0,0,.5);--shadow-glow:rgba(212,175,55,.12);
+  --usage-bg:rgba(212,175,55,.1);--usage-border:rgba(212,175,55,.25);
+  --btn-hover-text:#0a0a0f;
+  --accordion-bg:rgba(20,20,30,.6);
+  --accordion-header:rgba(212,175,55,.06);
+  --accordion-border:rgba(212,175,55,.15);
+  --accordion-hover:rgba(212,175,55,.12);
+  --inner-card-bg:rgba(255,255,255,.025);
+  --warning-bg:rgba(200,110,60,.1);
+  --warning-border:rgba(200,110,60,.3);
+  --warning-text:#e8ac86;
+  --toggle-bg:rgba(20,20,30,.8);
+}
+[data-theme="light"]{
+  --gold:#b8860b;--gold-light:#7a5c0a;--gold-dark:#5c4406;
+  --bg:#faf6ec;--card-bg:rgba(255,253,247,.92);--glass-border:rgba(184,134,11,.28);
+  --text-main:#3a3025;--text-dim:#8a7a5c;
+  --decor-1:rgba(184,134,11,.11);--decor-2:rgba(184,134,11,.07);
+  --shadow-card:rgba(120,100,50,.18);--shadow-glow:rgba(184,134,11,.2);
+  --usage-bg:rgba(184,134,11,.13);--usage-border:rgba(184,134,11,.32);
+  --btn-hover-text:#fff;
+  --accordion-bg:rgba(255,253,247,.88);
+  --accordion-header:rgba(184,134,11,.07);
+  --accordion-border:rgba(184,134,11,.22);
+  --accordion-hover:rgba(184,134,11,.12);
+  --inner-card-bg:rgba(255,255,255,.55);
+  --warning-bg:rgba(200,110,60,.09);
+  --warning-border:rgba(200,110,60,.28);
+  --warning-text:#a05030;
+  --toggle-bg:rgba(255,253,247,.95);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;transition:background-color .5s}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  background:var(--bg);color:var(--text-main);
+  min-height:100vh;overflow-x:hidden;
+  padding:5rem 1rem 4rem;line-height:1.8;
+  transition:background-color .5s,color .5s;
+}
+.bg-decor{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;overflow:hidden;pointer-events:none}
+.bg-decor::before{
+  content:'';position:absolute;top:-20%;left:-10%;width:60vw;height:60vw;
+  background:radial-gradient(circle,var(--decor-1) 0%,transparent 70%);
+  border-radius:50%;animation:float 20s infinite alternate;
+}
+.bg-decor::after{
+  content:'';position:absolute;bottom:-20%;right:-10%;width:50vw;height:50vw;
+  background:radial-gradient(circle,var(--decor-2) 0%,transparent 70%);
+  border-radius:50%;animation:float 25s infinite alternate-reverse;
+}
+@keyframes float{0%{transform:translate(0,0) scale(1)}100%{transform:translate(5%,10%) scale(1.1)}}
+
+.toolbar{
+  position:fixed;top:1rem;left:1rem;right:1rem;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:.6rem;z-index:100;pointer-events:none;
+}
+.toolbar>*{pointer-events:auto}
+.toolbar-right{display:flex;gap:.6rem}
+.tool-btn{
+  width:46px;height:46px;border-radius:50%;
+  background:var(--toggle-bg);backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-border);color:var(--gold);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .3s cubic-bezier(.175,.885,.32,1.275);
+  box-shadow:0 4px 20px rgba(0,0,0,.18);
+}
+.tool-btn:hover{transform:scale(1.1) rotate(10deg);border-color:var(--gold);box-shadow:0 4px 30px var(--shadow-glow)}
+.tool-btn:active{transform:scale(.95)}
+.tool-btn svg{width:20px;height:20px;fill:currentColor}
+#backTop{opacity:0;pointer-events:none;transition:opacity .4s}
+#backTop.show{opacity:1;pointer-events:auto}
+
+.header{text-align:center;margin-bottom:2rem;position:relative;z-index:1}
+.header h1{
+  font-size:clamp(1.9rem,5.5vw,3.2rem);font-weight:900;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:.5rem;
+  filter:drop-shadow(0 0 20px var(--shadow-glow));
+}
+.header p{font-size:clamp(.85rem,2vw,1.05rem);color:var(--text-dim);max-width:640px;margin:0 auto;font-weight:300}
+.header .divider{width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.2rem auto 0}
+
+.controls{max-width:900px;margin:0 auto 1.5rem;position:relative;z-index:1;display:flex;flex-direction:column;gap:.8rem}
+.search-wrap{position:relative}
+.search-input{
+  width:100%;padding:.85rem 3rem .85rem 1.2rem;
+  background:var(--card-bg);backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-border);border-radius:14px;
+  color:var(--text-main);font-family:inherit;font-size:.95rem;
+  transition:border-color .3s,box-shadow .3s;
+}
+.search-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--shadow-glow)}
+.search-input::placeholder{color:var(--text-dim)}
+.search-icon{position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:var(--gold);pointer-events:none;opacity:.8}
+.control-btns{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.ctrl-btn{
+  padding:.45rem .95rem;background:var(--usage-bg);
+  border:1px solid var(--usage-border);border-radius:10px;
+  color:var(--gold-light);cursor:pointer;font-family:inherit;
+  font-size:.8rem;font-weight:500;transition:all .25s;
+}
+.ctrl-btn:hover{background:var(--gold);color:var(--btn-hover-text);transform:translateY(-1px)}
+
+.dashboard{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:1rem;position:relative;z-index:1}
+.category{
+  background:var(--accordion-bg);backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--accordion-border);border-radius:18px;
+  overflow:hidden;transition:border-color .35s,box-shadow .35s,background-color .5s;
+}
+.category:hover{border-color:rgba(212,175,55,.4);box-shadow:0 6px 24px var(--shadow-card)}
+.category[open]{border-color:rgba(212,175,55,.5);box-shadow:0 10px 36px var(--shadow-card),0 0 24px var(--shadow-glow)}
+.category-header{
+  list-style:none;cursor:pointer;
+  padding:1.15rem 1.4rem;
+  background:var(--accordion-header);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;font-weight:700;color:var(--gold-light);
+  transition:background-color .3s;user-select:none;
+}
+.category-header::-webkit-details-marker{display:none}
+.category-header::marker{display:none;content:''}
+.category-header:hover{background:var(--accordion-hover)}
+.cat-title{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;font-size:1.02rem}
+.cat-icon{font-size:1.35rem;line-height:1;filter:drop-shadow(0 0 6px var(--shadow-glow))}
+.cat-count{
+  font-size:.7rem;font-weight:500;color:var(--text-dim);
+  background:var(--usage-bg);padding:.15rem .65rem;
+  border-radius:50px;border:1px solid var(--usage-border);
+}
+.arrow{width:22px;height:22px;flex-shrink:0;fill:var(--gold);transition:transform .4s cubic-bezier(.175,.885,.32,1.275)}
+.category[open] .arrow{transform:rotate(180deg)}
+
+.category-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.category[open] .category-body{max-height:12000px}
+.category-content{padding:.4rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:1rem}
+
+.dua-item{
+  background:var(--inner-card-bg);border:1px solid var(--accordion-border);
+  border-radius:14px;padding:1.1rem;display:flex;flex-direction:column;gap:.75rem;
+  transition:border-color .3s,transform .25s;
+}
+.dua-item:hover{border-color:rgba(212,175,55,.4)}
+.dua-item.hidden{display:none}
+.dua-item-top{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}
+.usage-tag{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--usage-bg);color:var(--gold-light);
+  padding:.28rem .85rem;border-radius:50px;font-size:.72rem;
+  font-weight:500;border:1px solid var(--usage-border);width:fit-content;
+}
+.usage-tag svg{width:12px;height:12px;fill:currentColor;flex-shrink:0}
+
+.play-btn{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--usage-bg);border:1px solid var(--usage-border);
+  color:var(--gold);cursor:pointer;display:flex;
+  align-items:center;justify-content:center;
+  transition:all .3s ease;flex-shrink:0;padding:0;
+}
+.play-btn:hover{background:var(--gold);color:var(--btn-hover-text);transform:scale(1.1);box-shadow:0 4px 15px var(--shadow-glow)}
+.play-btn:active{transform:scale(.92)}
+.play-btn svg{width:17px;height:17px;fill:currentColor}
+.play-btn.playing{background:var(--gold);color:var(--btn-hover-text);animation:pulse-btn 1.5s infinite}
+.play-btn.loading{background:var(--usage-bg);pointer-events:none}
+.play-btn.loading svg{animation:spin 1s linear infinite}
+@keyframes pulse-btn{0%,100%{box-shadow:0 0 0 0 var(--shadow-glow)}50%{box-shadow:0 0 0 12px transparent}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.arabic-text{
+  font-family:'Amiri','Traditional Arabic','Scheherazade',serif;
+  font-size:clamp(1.15rem,2.6vw,1.45rem);font-weight:700;
+  color:var(--gold-light);text-align:right;line-height:2.1;
+  direction:rtl;text-shadow:0 2px 10px rgba(212,175,55,.18);
+  padding:.45rem 0;border-bottom:1px dashed var(--glass-border);
+}
+.arabic-text.long{font-size:clamp(.95rem,1.9vw,1.15rem);line-height:2}
+.translation{font-size:.88rem;color:var(--text-main);line-height:1.85;text-align:justify}
+.source{font-size:.7rem;color:var(--text-dim);display:flex;align-items:center;gap:.4rem;opacity:.9}
+.source svg{width:11px;height:11px;fill:currentColor;flex-shrink:0}
+.warning-tag{
+  display:inline-flex;align-items:flex-start;gap:.4rem;
+  background:var(--warning-bg);color:var(--warning-text);
+  padding:.5rem .85rem;border-radius:10px;font-size:.72rem;
+  font-weight:500;border:1px solid var(--warning-border);
+  width:fit-content;margin-top:.25rem;line-height:1.6;
+}
+.warning-tag svg{width:14px;height:14px;fill:currentColor;flex-shrink:0;margin-top:2px}
+
+.toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(120%);
+  background:var(--card-bg);backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--gold);color:var(--text-main);
+  padding:.75rem 1.5rem;border-radius:50px;font-size:.85rem;
+  z-index:1000;transition:transform .4s cubic-bezier(.175,.885,.32,1.275);
+  box-shadow:0 8px 32px rgba(0,0,0,.4);max-width:90vw;text-align:center;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+.footer{text-align:center;margin-top:3rem;color:var(--text-dim);font-size:.82rem;position:relative;z-index:1;opacity:.8}
+.footer .heart{color:var(--gold);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+@media(max-width:520px){
+  body{padding:4.5rem .75rem 3rem}
+  .toolbar{top:.75rem;left:.75rem;right:.75rem}
+  .tool-btn{width:42px;height:42px}
+  .tool-btn svg{width:18px;height:18px}
+  .category-header{padding:1rem 1.1rem;font-size:.95rem}
+  .category-content{padding:.3rem .9rem 1rem}
+  .dua-item{padding:.95rem}
+  .arabic-text{font-size:1.08rem;line-height:2}
+  .arabic-text.long{font-size:.92rem}
+  .cat-title{font-size:.92rem;gap:.5rem}
+  .cat-icon{font-size:1.2rem}
+}
+</style>
+</head>
+<body>
+<div class="bg-decor"></div>
+
+<div class="toolbar">
+  <button class="tool-btn" id="themeBtn" type="button" aria-label="تغییر تم"></button>
+  <div class="toolbar-right">
+    <button class="tool-btn" id="installBtn" type="button" aria-label="نصب اپ" style="display:none;">
+      <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+    </button>
+    <button class="tool-btn" id="backTop" type="button" aria-label="بازگشت به بالا">
+      <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+    </button>
+  </div>
+</div>
+
+<header class="header">
+  <h1>گنجینه دعاها و حرزها</h1>
+  <p>دعاهای کوتاه و تأثیرگذار و حرزهای معتبر ائمه اطهار (ع) با ترجمه و منبع</p>
+  <div class="divider"></div>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+    <input type="search" class="search-input" id="searchInput" placeholder="جستجو در دعاها و حرزها...">
+  </div>
+  <div class="control-btns">
+    <button class="ctrl-btn" id="expandAll" type="button">📂 باز کردن همه</button>
+    <button class="ctrl-btn" id="collapseAll" type="button">📁 بستن همه</button>
+  </div>
+</div>
+
+<main class="dashboard" id="dashboard">
+
+  <!-- ========== ۱. هدایت و ایمان ========== -->
+  <details class="category" id="cat-hedayat">
+    <summary class="category-header">
+      <span class="cat-title">
+        <span class="cat-icon">🕋</span>
+        <span>هدایت و ایمان</span>
+        <span class="cat-count">۳ دعا</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+    </summary>
+    <div class="category-body"><div class="category-content">
+
+      <div class="dua-item" data-surah="1" data-ayah="6">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> برای طلب هدایت و استقامت</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ</div>
+        <div class="translation">«ما را به راه راست هدایت فرما.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سوره حمد، آیه ۶</div>
+      </div>
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> برای ثبات قدم در دین</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي</div>
+        <div class="translation">«بارالها! مرا هدایت کن و در راه حق ثابت قدم بدار.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> صحیح مسلم، حدیث ۲۷۲۵</div>
+      </div>
+
+      <div class="dua-item" data-surah="20" data-ayah="114">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> برای طلب علم و معرفت</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">رَّبِّ زِدْنِي عِلْمًا</div>
+        <div class="translation">«پروردگارا! بر علم من بیفزا.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سوره طه، آیه ۱۱۴</div>
+      </div>
+
+    </div></div>
+  </details>
+
+  <!-- ========== ۲. گشایش و رزق ========== -->
+  <details class="category" id="cat-rooz">
+    <summary class="category-header">
+      <span class="cat-title">
+        <span class="cat-icon">🌿</span>
+        <span>گشایش و رزق</span>
+        <span class="cat-count">۴ دعا</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+    </summary>
+    <div class="category-body"><div class="category-content">
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> برای آسانی در کارهای سخت</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا</div>
+        <div class="translation">«بارالها! هیچ کاری آسان نیست مگر آن را آسان گردانی؛ و تو هستی که سختی را هرگاه بخواهی آسان می‌کنی.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> صحیح ابن حبان، حدیث ۹۷۴</div>
+      </div>
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> برای وسعت رزق حلال</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">اللَّهُمَّ ارْزُقْنِي مِنْ فَضْلِكَ الْوَاسِعِ الْحَلَالِ الطَّيِّبِ</div>
+        <div class="translation">«خدایا! روزی‌ام را از فضل وسیع و حلال و پاکیزه‌ات عطا فرما.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> الکافی، ج ۲، ص ۵۵۰</div>
+      </div>
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> برای بی‌نیازی از مال حرام</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">اللَّهُمَّ أَغْنِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَبِفَضْلِكَ عَمَّنْ سِوَاكَ</div>
+        <div class="translation">«خدایا! مرا با حلال خود از حرامت بی‌نیاز کن و با فضل خویش از غیر خودت.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> من لا یحضره الفقیه، ج ۲، ص ۲۷۲</div>
+      </div>
+
+      <div class="dua-item" data-surah="2" data-ayah="201">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> جامع‌ترین دعا برای خیر دنیا و آخرت</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+        <div class="translation">«پروردگارا! به ما در دنیا نیکی عطا کن و در آخرت نیز نیکی عطا کن و ما را از عذاب آتش نگاه دار.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سوره بقره، آیه ۲۰۱</div>
+      </div>
+
+    </div></div>
+  </details>
+
+  <!-- ========== ۳. آرامش و رفع غم ========== -->
+  <details class="category" id="cat-aram">
+    <summary class="category-header">
+      <span class="cat-title">
+        <span class="cat-icon">🕊️</span>
+        <span>آرامش و رفع غم</span>
+        <span class="cat-count">۳ دعا</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+    </summary>
+    <div class="category-body"><div class="category-content">
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> پناه بردن از غم و اندوه</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ</div>
+        <div class="translation">«بارالها! از نگرانی و غم، از ناتوانی و سستی، از بخل و بزدلی، و از سنگینی بدهی و چیرگی ناحق دیگران به تو پناه می‌برم.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> صحیح بخاری، حدیث ۶۳۶۹</div>
+      </div>
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> برای اصلاح همه امور</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ</div>
+        <div class="translation">«بارالها! به رحمت تو امیدوارم؛ یک چشم بر هم زدن مرا به خودم وامگذار و همه‌ی کارهایم را اصلاح فرما. معبودی جز تو نیست.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سنن ابی‌داود، حدیث ۵۰۹۰</div>
+      </div>
+
+      <div class="dua-item" data-surah="21" data-ayah="87">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> دعای حضرت یونس (ع) - رهایی از گرفتاری</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</div>
+        <div class="translation">«هیچ معبودی جز تو نیست. تو منزّهی. بی‌تردید من از ستمکاران بوده‌ام.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سوره انبیاء، آیه ۸۷</div>
+      </div>
+
+    </div></div>
+  </details>
+
+  <!-- ========== ۴. شفا و سلامتی ========== -->
+  <details class="category" id="cat-shefa">
+    <summary class="category-header">
+      <span class="cat-title">
+        <span class="cat-icon">💚</span>
+        <span>شفا و سلامتی</span>
+        <span class="cat-count">۲ دعا</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+    </summary>
+    <div class="category-body"><div class="category-content">
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> برای شفای بیمار</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">اللَّهُمَّ اشْفِهِ، اللَّهُمَّ عَافِهِ</div>
+        <div class="translation">«بارالها! او را شفا ده، بارالها! به او عافیت ببخش.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> صحیح مسلم، حدیث ۲۱۸۵</div>
+      </div>
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> برای عافیت در دنیا و آخرت</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ</div>
+        <div class="translation">«خدایا! از تو عفو و عافیت در دنیا و آخرت را می‌خواهم.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سنن ابن ماجه، حدیث ۳۸۷۰</div>
+      </div>
+
+    </div></div>
+  </details>
+
+  <!-- ========== ۵. آمرزش و توبه ========== -->
+  <details class="category" id="cat-ghofran">
+    <summary class="category-header">
+      <span class="cat-title">
+        <span class="cat-icon">🤲</span>
+        <span>آمرزش و توبه</span>
+        <span class="cat-count">۳ دعا</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+    </summary>
+    <div class="category-body"><div class="category-content">
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> جامع‌ترین دعا برای آمرزش</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي، وَارْزُقْنِي</div>
+        <div class="translation">«خدایا! مرا ببخش، به من رحم کن، هدایتم کن، عافیت ببخش و روزی‌ام ده.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> صحیح مسلم، حدیث ۲۶۹۵</div>
+      </div>
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> طلب بخشش و توبه</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ</div>
+        <div class="translation">«پروردگارا! مرا بیامرز و توبه‌ام را بپذیر؛ که تو توبه‌پذیر مهربانی.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سنن ابی‌داود، حدیث ۱۵۱۶</div>
+      </div>
+
+      <div class="dua-item" data-surah="14" data-ayah="41">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> برای آمرزش والدین و مؤمنان</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ</div>
+        <div class="translation">«پروردگارا! مرا و پدر و مادرم و مؤمنان را در روزی که حساب برپا می‌شود بیامرز.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سوره ابراهیم، آیه ۴۱</div>
+      </div>
+
+    </div></div>
+  </details>
+
+  <!-- ========== ۶. محافظت و امنیت ========== -->
+  <details class="category" id="cat-hefz">
+    <summary class="category-header">
+      <span class="cat-title">
+        <span class="cat-icon">🛡️</span>
+        <span>محافظت و امنیت</span>
+        <span class="cat-count">۳ دعا</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+    </summary>
+    <div class="category-body"><div class="category-content">
+
+      <div class="dua-item" data-surah="3" data-ayah="173">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> برای کفایت و توکل</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</div>
+        <div class="translation">«الله برای ما کافی است و بهترین کارساز است.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سوره آل‌عمران، آیه ۱۷۳</div>
+      </div>
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> پناه بردن از شر دشمنان</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">اللَّهُمَّ إِنَّا نَجْعَلُكَ فِي نُحُورِهِمْ، وَنَعُوذُ بِكَ مِنْ شُرُورِهِمْ</div>
+        <div class="translation">«بارالها! ما تو را در برابر آنان قرار می‌دهیم و از شرارت‌هایشان به تو پناه می‌آوریم.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سنن ابی‌داود، حدیث ۱۵۳۷</div>
+      </div>
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> پناه بردن از شر آفریده‌ها</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</div>
+        <div class="translation">«به کلمات کامل خداوند از شر آنچه آفریده پناه می‌برم.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> صحیح مسلم، حدیث ۲۷۰۸</div>
+      </div>
+
+    </div></div>
+  </details>
+
+  <!-- ========== ۷. خانواده و فرزندان ========== -->
+  <details class="category" id="cat-khanevade">
+    <summary class="category-header">
+      <span class="cat-title">
+        <span class="cat-icon">👨‍👩‍👧</span>
+        <span>خانواده و فرزندان</span>
+        <span class="cat-count">۲ دعا</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+    </summary>
+    <div class="category-body"><div class="category-content">
+
+      <div class="dua-item" data-surah="37" data-ayah="100">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> برای طلب فرزند صالح</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ</div>
+        <div class="translation">«پروردگارا! مرا از فرزندان صالح عطا کن.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سوره صافات، آیه ۱۰۰</div>
+      </div>
+
+      <div class="dua-item" data-surah="25" data-ayah="74">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> برای برکت و آرامش خانواده</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</div>
+        <div class="translation">«پروردگارا! از همسران و فرزندانمان مایه‌ی روشنی چشم به ما عطا کن و ما را پیشوای پرهیزگاران قرار ده.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سوره فرقان، آیه ۷۴</div>
+      </div>
+
+    </div></div>
+  </details>
+
+  <!-- ========== ۸. آیات و سوره‌های محافظ ========== -->
+  <details class="category" id="cat-surahs">
+    <summary class="category-header">
+      <span class="cat-title">
+        <span class="cat-icon">📖</span>
+        <span>آیات و سوره‌های محافظ</span>
+        <span class="cat-count">۴ مورد</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+    </summary>
+    <div class="category-body"><div class="category-content">
+
+      <div class="dua-item" data-surah="2" data-ayah="255">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> آیت‌الکرسی - محافظت و برکت</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text long">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ</div>
+        <div class="translation">«الله است که هیچ معبودی جز او نیست؛ زنده و پایدار است. نه خواب سبک او را می‌گیرد و نه خواب سنگین. آنچه در آسمان‌ها و زمین است از آنِ اوست. کیست که نزد او شفاعت کند مگر به اذن او؟ گذشته و آینده‌ی آنان را می‌داند و به چیزی از علم او احاطه نمی‌یابند مگر آنچه بخواهد. کرسی او آسمان‌ها و زمین را فراگرفته و نگه‌داری آن دو بر او سنگین نیست؛ و او بلندمرتبه‌ی بزرگ است.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سوره بقره، آیه ۲۵۵</div>
+      </div>
+
+      <div class="dua-item" data-surah="112" data-ayah="1">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> سوره توحید - یگانگی خداوند</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text long">قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ</div>
+        <div class="translation">«بگو: او الله یکتاست. الله بی‌نیاز است. نه زاده و نه زاده شده. و هیچ‌کس همتای او نیست.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سوره توحید (اخلاص)، آیات ۱ تا ۴</div>
+      </div>
+
+      <div class="dua-item" data-surah="113" data-ayah="1">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> سوره فلق - پناه از شرها</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text long">قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ</div>
+        <div class="translation">«بگو: به پروردگار سپیده‌دم پناه می‌برم، از شر آنچه آفریده، و از شر تاریکی شب وقتی فراگیرد، و از شر جادوگرانی که در گره‌ها می‌دمند، و از شر حاسد وقتی حسادت ورزد.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سوره فلق، آیات ۱ تا ۵</div>
+      </div>
+
+      <div class="dua-item" data-surah="114" data-ayah="1">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> سوره ناس - پناه از وسوسه</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text long">قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ</div>
+        <div class="translation">«بگو: به پروردگار مردم پناه می‌برم، فرمانروای مردم، معبود مردم، از شر وسوسه‌گر پنهان‌شونده‌ای که در سینه‌های مردم وسوسه می‌کند، از جن و انس.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سوره ناس، آیات ۱ تا ۶</div>
+      </div>
+
+    </div></div>
+  </details>
+
+  <!-- ========== ۹. حرزهای معتبر ========== -->
+  <details class="category" id="cat-herz">
+    <summary class="category-header">
+      <span class="cat-title">
+        <span class="cat-icon">📜</span>
+        <span>حرزهای معتبر ائمه (ع)</span>
+        <span class="cat-count">۴ حرز</span>
+      </span>
+      <svg class="arrow" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+    </summary>
+    <div class="category-body"><div class="category-content">
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> حرز امام جواد (ع) - دفع بلا و آفات</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text long">يَا نُورُ يَا بُرْهَانُ يَا مُبِينُ يَا مُنِيرُ يَا رَبِّ اکْفِنِي الشُّرُورَ وَ آفَاتِ الدُّهُورِ وَ أَسْأَلُكَ النَّجَاةَ يَوْمَ يُنْفَخُ فِي الصُّورِ</div>
+        <div class="translation">«ای نور، ای دلیل روشن، ای آشکارکننده، ای نوربخش! پروردگارا! شرور و آفات روزگار را از من کفایت کن و از تو نجات را در روزی که در صور دمیده می‌شود خواستارم.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> سید بن طاووس، مهج الدعوات، ص ۴۲؛ علامه مجلسی، بحارالانوار، ج ۹۴، ص ۳۶۱</div>
+        <span class="warning-tag"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg> این حرز در منابع معتبر شیعی نقل شده است؛ هرچند سند آن متصل نیست، اما به دلیل اعتبار کتاب مهج الدعوات، مورد توجه علما قرار گرفته است.</span>
+      </div>
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> حرز امام علی (ع) - رفع سحر و دفع سم</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text long">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ. أَيْ كَنُوشٌ أَيْ كَنُوشٌ أَرْشِشْ عَطِينْطِينْطَحْ يَا مِيطَطْرُونْ فَرِيَالْسَنُونْ مَا وَمَاسَا مَاسُومَا يَا طِيطَشَالُوشْ خِيطُوشْ مَشْفَقِيشْ مَشَاصِعُوشْ أُوطِيعِينُوشْ لِيطِيفَتَكِشْ هَذَا هَذَا. وَ مَا كُنْتَ بِجَانِبِ الْغَرْبِيِّ إِذْ قَضَيْنَا إِلَى مُوسَى الْأَمْرَ وَ مَا كُنْتَ مِنَ الشَّاهِدِينَ. اخْرُجْ بِقُدْرَةِ اللهِ مِنْهَا أَيُّهَا اللَّعِينُ بِعِزَّةِ رَبِّ الْعَالَمِينَ، اخْرُجْ مِنْهَا وَ إِلَّا كُنْتَ مِنَ الْمَسْجُونِينَ. اخْرُجْ مِنْهَا فَمَا يَكُونُ لَكَ أَنْ تَتَكَبَّرَ فِيهَا فَاخْرُجْ إِنَّكَ مِنَ الصَّاغِرِينَ. اخْرُجْ مَذْؤُماً مَدْحُوراً مَلْعُوناً كَمَا لَعَنَّا أَصْحَابَ السَّبْتِ وَ كَانَ أَمْرُ اللهِ مَفْعُولًا</div>
+        <div class="translation">«به نام خداوند بخشنده مهربان. ای کنوش، ای کنوش... (بخشی از اسماء و کلمات مخصوص). و تو در جانب غربی نبودی آنگاه که فرمان را به موسی رساندیم و تو از شاهدان نبودی. به قدرت خدا از آن (جسم) خارج شو ای ملعون! به عزت پروردگار جهانیان، خارج شو وگرنه از زندانیان خواهی بود. خارج شو که تو را نرسد در آن تکبر کنی؛ پس خارج شو که تو از خوارشدگانی. خارج شو در حالی که نکوهیده، رانده و ملعون باشی، همان‌گونه که اصحاب سبت را لعن کردیم و فرمان خدا انجام‌شدنی است.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> حسن بن فضل طبرسی، مکارم الاخلاق، ص ۴۱۵</div>
+      </div>
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> حرز امام سجاد (ع) - محافظت از جن و انس</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text long">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ بِاسْمِ اللهِ وَبِاللهِ شَدَّدْتُ أَفْوَاهَ الْجِنِّ وَالْإِنْسِ وَالشَّيَاطِينِ وَالسَّحَرَةِ وَالْأَبَالِسَةِ مِنَ الْجِنِّ وَالْإِنْسِ وَالشَّيَاطِينِ وَالسَّلَاطِينِ وَمَنْ يَلُوذُ بِهِمْ بِاللهِ الْعَزِيزِ الْأَعَزِّ وَبِاللهِ الْكَبِيرِ الْأَكْبَرِ بِاسْمِ اللهِ الظَّاهِرِ الْبَاطِنِ الْمَكْنُونِ الْمَخْزُونِ الَّذِي أَقَامَ السَّمَاوَاتِ وَالْأَرْضَ ثُمَّ اسْتَوَى عَلَى الْعَرْشِ</div>
+        <div class="translation">«به نام خداوند بخشنده مهربان. به نام خدا و به خدا، دهان جن و انس و شیاطین و جادوگران و ابالسه از جن و انس و شیاطین و سلاطین و کسانی که به آنان پناه می‌برند را بستم، به خدای عزیز اعز و به خدای کبیر اکبر. به نام خدای ظاهر و باطن و پنهان و ذخیره‌شده‌ای که آسمان‌ها و زمین را برپا داشت و سپس بر عرش استوا یافت.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> رضی الدین طبرسی، مکارم الاخلاق، ج ۱، ص ۴۱۶</div>
+      </div>
+
+      <div class="dua-item">
+        <div class="dua-item-top">
+          <span class="usage-tag"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> رقعه الجیب (حرز امام رضا ع) - همراه داشتن</span>
+          <button class="play-btn" type="button" aria-label="پخش صوتی"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="arabic-text long">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ، أَعُوذُ بِالرَّحْمَنِ مِنْكَ إِنْ كُنْتَ تَقِيًّا. اخْسَؤُوا فِيهَا وَلَا تُكَلِّمُونِ. أَخَذْتُ سَمْعَكَ وَبَصَرَكَ بِسَمْعِ اللهِ وَبَصَرِهِ وَأَخَذْتُ قُوَّتَكَ وَسُلْطَانَكَ بِقُوَّةِ اللهِ وَسُلْطَانِ اللهِ الْحَاجِزِ بَيْنِي وَبَيْنَكَ بِمَا حَجَزَ بِهِ أَنْبِيَاءَهُ وَرُسُلَهُ وَسَتَرَهُمْ مِنَ الْفَرَاعِنَةِ وَسَطَوَاتِهِمْ، جَبْرَئِيلُ عَنْ يَمِينِي وَمِيكَائِيلُ عَنْ يَسَارِي وَمُحَمَّدٌ صَلَّى اللهُ عَلَيْهِ وَآلِهِ أَمَامِي وَاللهُ مِنْ وَرَائِي يَحْفَظُنِي</div>
+        <div class="translation">«به نام خداوند بخشنده مهربان، به رحمان از تو پناه می‌برم اگر پرهیزگار باشی. در آن خوار شوید و سخن مگویید. شنوایی و بینایی‌ات را با شنوایی و بینایی خدا گرفتم و نیرو و سلطنتت را با نیرو و سلطنت خدا گرفتم، خدایی که حائل است بین من و تو، به آنچه پیامبران و رسولانش را محافظت کرد و از فراعنه و سطواتشان پوشاند. جبرئیل از راست من و میکائیل از چپ من و محمد (ص) پیش روی من و خدا از پشت سر مرا محافظت می‌کند.»</div>
+        <div class="source"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> رضی الدین طبرسی، مکارم الاخلاق، ج ۱، ص ۴۱۶</div>
+      </div>
+
+    </div></div>
+  </details>
+
+</main>
+
+<footer class="footer"><p>ساخته شده با <span class="heart">♥</span> برای آرامش قلب‌ها</p></footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var SVG_PLAY  = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  var SVG_STOP  = '<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
+  var SVG_LOAD  = '<svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>';
+  var SVG_SUN   = '<svg viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>';
+  var SVG_MOON  = '<svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>';
+
+  var toastTimer;
+  function toast(msg){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2500);
+  }
+
+  function applyTheme(theme){
+    document.documentElement.setAttribute('data-theme', theme);
+    var btn = document.getElementById('themeBtn');
+    if(btn) btn.innerHTML = (theme === 'dark') ? SVG_SUN : SVG_MOON;
+    try{ localStorage.setItem('doa-theme', theme); }catch(e){}
+  }
+  function toggleTheme(){
+    var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  }
+
+  var activeAudio = null;
+  var activeBtn = null;
+
+  function stopAll(){
+    try{ if(activeAudio){ activeAudio.pause(); activeAudio.currentTime = 0; activeAudio = null; } }catch(e){}
+    try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+    if(activeBtn){
+      activeBtn.classList.remove('playing','loading');
+      activeBtn.innerHTML = SVG_PLAY;
+      activeBtn = null;
+    }
+  }
+
+  function setBtnState(btn, state){
+    btn.classList.remove('playing','loading');
+    if(state === 'play'){ btn.innerHTML = SVG_PLAY; }
+    else if(state === 'playing'){ btn.classList.add('playing'); btn.innerHTML = SVG_STOP; }
+    else if(state === 'loading'){ btn.classList.add('loading'); btn.innerHTML = SVG_LOAD; }
+  }
+
+  function buildEveryAyahUrl(surah, ayah){
+    var s = String(surah).padStart(3,'0');
+    var a = String(ayah).padStart(3,'0');
+    return 'https://everyayah.com/data/Alafasy_128kbps/' + s + a + '.mp3';
+  }
+
+  function playTTS(item, btn){
+    if(!('speechSynthesis' in window)){
+      setBtnState(btn, 'play');
+      toast('پخش صوتی در مرورگر شما پشتیبانی نمی‌شود');
+      activeBtn = null;
+      return;
+    }
+    var arEl = item.querySelector('.arabic-text');
+    var faEl = item.querySelector('.translation');
+    var arText = arEl ? arEl.textContent.trim() : '';
+    var faText = faEl ? faEl.textContent.trim() : '';
+
+    var uAr = new SpeechSynthesisUtterance(arText);
+    uAr.lang = 'ar-SA'; uAr.rate = 0.8; uAr.pitch = 1;
+    var uFa = new SpeechSynthesisUtterance(faText);
+    uFa.lang = 'fa-IR'; uFa.rate = 0.95; uFa.pitch = 1;
+
+    uAr.onend = function(){
+      if(activeBtn === btn) window.speechSynthesis.speak(uFa);
+    };
+    uAr.onerror = function(e){
+      if(e.error === 'canceled' || e.error === 'interrupted') return;
+      if(activeBtn === btn) window.speechSynthesis.speak(uFa);
+    };
+    uFa.onend = function(){
+      if(activeBtn === btn) stopAll();
+    };
+    uFa.onerror = function(){
+      if(activeBtn === btn) stopAll();
+    };
+    window.speechSynthesis.speak(uAr);
+  }
+
+  function playItem(item, btn){
+    if(activeBtn === btn){ stopAll(); return; }
+    stopAll();
+    activeBtn = btn;
+    setBtnState(btn, 'loading');
+
+    var customAudio = item.getAttribute('data-audio');
+    var surah = item.getAttribute('data-surah');
+    var ayah  = item.getAttribute('data-ayah');
+
+    var audioUrl = null;
+    if(customAudio && customAudio.trim() !== ''){
+      audioUrl = customAudio.trim();
+    } else if(surah && ayah && surah !== '' && ayah !== ''){
+      audioUrl = buildEveryAyahUrl(surah, ayah);
+    }
+
+    if(audioUrl){
+      try{
+        var audio = new Audio(audioUrl);
+        audio.preload = 'auto';
+        activeAudio = audio;
+
+        var started = false;
+        var timeoutId = setTimeout(function(){
+          if(!started && activeBtn === btn){
+            try{ audio.pause(); }catch(e){}
+            activeAudio = null;
+            setBtnState(btn, 'playing');
+            playTTS(item, btn);
+          }
+        }, 4000);
+
+        audio.addEventListener('canplay', function(){
+          started = true;
+          clearTimeout(timeoutId);
+          setBtnState(btn, 'playing');
+        });
+        audio.addEventListener('playing', function(){
+          started = true;
+          clearTimeout(timeoutId);
+          setBtnState(btn, 'playing');
+        });
+        audio.addEventListener('ended', function(){
+          if(activeBtn === btn) stopAll();
+        });
+        audio.addEventListener('error', function(){
+          clearTimeout(timeoutId);
+          if(activeBtn === btn){
+            setBtnState(btn, 'playing');
+            playTTS(item, btn);
+          }
+        });
+
+        var p = audio.play();
+        if(p && typeof p.catch === 'function'){
+          p.catch(function(){
+            clearTimeout(timeoutId);
+            if(activeBtn === btn){
+              setBtnState(btn, 'playing');
+              playTTS(item, btn);
+            }
+          });
+        }
+        return;
+      }catch(e){
+        /* Continue to TTS */
+      }
+    }
+
+    setBtnState(btn, 'playing');
+    playTTS(item, btn);
+  }
+
+  /* PWA Install Button Logic */
+  var deferredPrompt = null;
+  var installBtn = document.getElementById('installBtn');
+
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) {
+      installBtn.style.display = 'flex';
+      installBtn.style.color = 'var(--gold)';
+    }
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener('click', function() {
+      if (!deferredPrompt) {
+        alert('برای نصب، از منوی مرورگر گزینه «Add to Home Screen» یا «نصب برنامه» را انتخاب کنید.');
+        return;
+      }
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function(choiceResult) {
+        deferredPrompt = null;
+        if (installBtn) installBtn.style.display = 'none';
+      });
+    });
+  }
+
+  window.addEventListener('appinstalled', function() {
+    if (installBtn) installBtn.style.display = 'none';
+  });
+
+  /* Service Worker Registration */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('./sw.js')
+        .then(function(reg) { console.log('SW registered:', reg.scope); })
+        .catch(function(err) { console.warn('SW registration failed:', err); });
+    });
+  }
+
+  function init(){
+    try{
+      var saved = 'dark';
+      try{ saved = localStorage.getItem('doa-theme') || 'dark'; }catch(e){}
+      applyTheme(saved);
+      var themeBtn = document.getElementById('themeBtn');
+      if(themeBtn) themeBtn.addEventListener('click', toggleTheme);
+    }catch(e){}
+
+    try{
+      document.getElementById('dashboard').addEventListener('click', function(ev){
+        var btn = ev.target.closest('.play-btn');
+        if(!btn) return;
+        var item = btn.closest('.dua-item');
+        if(!item) return;
+        playItem(item, btn);
+      });
+    }catch(e){}
+
+    try{
+      document.querySelectorAll('.category').forEach(function(cat){
+        var id = cat.id;
+        if(!id) return;
+        var openState = null;
+        try{ openState = localStorage.getItem('cat-open-' + id); }catch(e){}
+        if(openState === '1') cat.setAttribute('open', '');
+        cat.addEventListener('toggle', function(){
+          try{ localStorage.setItem('cat-open-' + id, cat.open ? '1' : '0'); }catch(e){}
+        });
+      });
+    }catch(e){}
+
+    try{
+      var searchInput = document.getElementById('searchInput');
+      if(searchInput){
+        searchInput.addEventListener('input', function(){
+          var q = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll('.category').forEach(function(cat){
+            var anyVisible = false;
+            cat.querySelectorAll('.dua-item').forEach(function(item){
+              var text = (item.textContent || '').toLowerCase();
+              if(q === '' || text.indexOf(q) !== -1){
+                item.classList.remove('hidden');
+                anyVisible = true;
+              } else {
+                item.classList.add('hidden');
+              }
+            });
+            if(q === ''){
+              cat.style.display = '';
+            } else {
+              cat.style.display = anyVisible ? '' : 'none';
+              if(anyVisible) cat.setAttribute('open', '');
+            }
+          });
+        });
+      }
+    }catch(e){}
+
+    try{
+      var expandBtn = document.getElementById('expandAll');
+      var collapseBtn = document.getElementById('collapseAll');
+      if(expandBtn) expandBtn.addEventListener('click', function(){
+        document.querySelectorAll('.category').forEach(function(c){ c.setAttribute('open',''); });
+      });
+      if(collapseBtn) collapseBtn.addEventListener('click', function(){
+        document.querySelectorAll('.category').forEach(function(c){ c.removeAttribute('open'); });
+      });
+    }catch(e){}
+
+    try{
+      var backTop = document.getElementById('backTop');
+      if(backTop){
+        window.addEventListener('scroll', function(){
+          if(window.scrollY > 400) backTop.classList.add('show');
+          else backTop.classList.remove('show');
+        });
+        backTop.addEventListener('click', function(){
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    }catch(e){}
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  window.addEventListener('beforeunload', stopAll);
+})();
+</script>
+</body>
+</html>

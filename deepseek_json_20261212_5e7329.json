@@ -1,0 +1,27 @@
+{
+  "name": "گنجینه دعاها و حرزها",
+  "short_name": "گنجینه دعا",
+  "description": "دعاهای قرآنی و حرزهای معتبر ائمه (ع) با ترجمه و صوت",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0f",
+  "theme_color": "#d4af37",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
